@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">GL</h2>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section">
+
+        <div class="section-title">
+            <p>LET'S CONNECT</p>
+            <h2>Contact Me</h2>
+        </div>
+
+        <p class="contact-message">
+            Thank you for visiting my portfolio!
+            I would be happy to connect with you.
+            Feel free to reach out through my email.
+        </p>
+
+        <div class="contact-card">
+
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p>labrador.gian2007@gmail.com</p>
+            </div>
+
+            <div class="contact-item">
+                <h3>GitHub</h3>
+                <p>
+                    <a href="https://github.com/gian-labrador" target="_blank">
+                        Visit My GitHub Profile
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Location</h3>
+                <p>Bukidnon, Philippines</p>
+            </div>
+
+        </div>
+
+        <a href="mailto:labrador.gian2007@gmail.com" class="btn">
+            Send Me an Email
+        </a>
+
+        <!-- PLACES I KNOW -->
+        <div class="map-section">
+
+            <div class="section-title">
+                <p>AROUND MY AREA</p>
+                <h2>Places I Know</h2>
+            </div>
+
+            <div class="map-container">
+
+                <!-- LEFT SIDE: LOCATIONS -->
+                <div id="locations">
+                    <h3>Locations</h3>
+                    <div id="location-list">Loading locations...</div>
+                </div>
+
+                <!-- RIGHT SIDE: MAP -->
+                <div id="map"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>Labrador Portfolio</h3>
+        <p>Designed with passion and creativity.</p>
+        <p class="copyright">
+            &copy; 2026 Gian Labrador. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- LEAFLET JAVASCRIPT -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+
+        // ===== MAP PINS =====
+        // To add a pin, copy one { ... } block, put a comma between blocks, and change the values.
+        const campusPins = [
+
+            {
+                name: "Student Welfare and Development Center",
+                title: "SWDC",
+                lat: 8.360176,
+                lng: 124.867541,
+                image: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWxhZ2h2MDAzOWplbmZnMXFrMzl4bHRvZm9zajhzbm12bThhbmg0MSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/P53TSsopKicrm/giphy.gif"
+            },
+
+            {
+                name: "NBSC Covered Court",
+                title: "NBSC CC",
+                lat: 8.359992,
+                lng: 124.868861,
+                image: "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cHJqbzFpaDdiYXY3MTRsZ3J4enR5YjE2dG10eTF6c29oNWxrenJ3NCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/w7GmOB1krzjbl8icfF/giphy.gif"
+            },
+
+            {
+                name: "NBSC Learning Resource Center",
+                title: "NBSC LRC",
+                lat: 8.359193,
+                lng: 124.867947,
+                image: "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3ZuNzE2YnNqYjRkaXJxOTVnZXF6eXd3YmRsZzBjeWEzMG14cTBnbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1hXY6iNdTFpTW4je85/giphy.gif"
+            },
+
+            {
+                name: "Barangay Damilag Covered Court",
+                title: "BDCC",
+                lat: 8.352966,
+                lng: 124.813369,
+                image: "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWtvZDBidDBuNWJxazFwY2NibGJqeWpkZmdhMzcxcnk3M2p6NXJ2cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ngzsBPRItJK5B4A5Ge/giphy.gif"
+            },
+
+            {
+                name: "Damilag Integrated School",
+                title: "DIS",
+                lat: 8.356240,
+                lng: 124.812782,
+                image: "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHpxbTdpbzQwZDYwNmplcjB6bHo4eWRyN3ZwbnF6Y2JrNmV0ejU4MyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT0BKK1GxHNuBev52E/giphy.gif"
+            },
+
+            {
+                name: "Camp Phillips",
+                title: "Pineapple Statue",
+                lat: 8.330283,
+                lng: 124.814249,
+                image: "https://cf-images.assettype.com/sunstar/2024-02/69c8cb07-f2df-49e5-bbb9-98eb57b20251/1.jpg?w=1536"
+            },
+
+            {
+                name: "Del Monte Soccer Field",
+                title: "Soccer Field",
+                lat: 8.322628,
+                lng: 124.812479,
+                image: "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U4ZGs2N2FpZzZ0eTd0cjVmeDhmNnRoNThrdDI3MHE0Mjl4aGNqYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KYZUGAJAXPufUOgo9X/giphy.gif"
+            },
+
+            {
+                name: "Damilag Cockpit Area",
+                title: "Cockpit",
+                lat: 8.351195,
+                lng: 124.818600,
+                image: "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcndrbWo1N2dvMzM3Y2U4Z29yZ3VtdTlwcXBiYnl0amkxdjk2bTlpdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/hcrHghltpROjaneYKx/giphy.gif"
+            },
+
+            {
+                name: "Barangay Damilag Market",
+                title: "Market",
+                lat: 8.359974,
+                lng: 124.812172,
+                image: "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXZ0NDd1bGQ2MWx5eHJ2ZDFlNmFzbzAzOGhqc3docHRvYnUwM3VxOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Hu475i12tHBg94FIeD/giphy.gif"
+            },
+
+            {
+                name: "My Livelihood",
+                title: "Purok 11",
+                lat: 8.349464,
+                lng: 124.817407,
+                image: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWN2c3B6N3FsazIzM3QyYzhzeDhwOHF1ZGxpaWJuZnBxdjJyd2NjNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OpPyw0U5IGZDog5K4U/giphy.gif"
+            }
+
+        ];
+
+        // ===== MAP =====
+        function initMap() {
+
+            const map = L.map('map').setView([8.35, 124.84], 13);
+
+            // OpenStreetMap
+            const openStreetMap = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Satellite map
+            const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                maxZoom: 19,
+                attribution: 'Tiles &copy; Esri'
+            });
+
+            // Map layer options
+            L.control.layers({
+                "OpenStreetMap": openStreetMap,
+                "Satellite": satellite
+            }).addTo(map);
+
+            // Pin group
+            const pinLayer = L.featureGroup().addTo(map);
+
+            // Location list (clear the "Loading locations..." text)
+            const list = document.getElementById('location-list');
+            list.textContent = '';
+
+            // "Show all pins" button
+            const showAll = L.control({ position: 'topleft' });
+
+            showAll.onAdd = function () {
+                const button = L.DomUtil.create('button', 'show-all-btn');
+                button.type = 'button';
+                button.textContent = 'Show all pins';
+                L.DomEvent.disableClickPropagation(button);
+                button.onclick = function () {
+                    fitAllPins();
+                };
+                return button;
+            };
+
+            showAll.addTo(map);
+
+            function fitAllPins() {
+                if (pinLayer.getLayers().length > 0) {
+                    map.closePopup();
+                    map.fitBounds(pinLayer.getBounds(), {
+                        padding: [50, 50],
+                        maxZoom: 15
+                    });
+
+                    document.querySelectorAll('.location.selected').forEach(function (item) {
+                        item.classList.remove('selected');
+                    });
+                }
+            }
+
+            campusPins.forEach(function (pin, index) {
+
+                const lat = Number(pin.lat);
+                const lng = Number(pin.lng);
+
+                // Check coordinates
+                if (
+                    !Number.isFinite(lat) || !Number.isFinite(lng) ||
+                    lat < -90 || lat > 90 ||
+                    lng < -180 || lng > 180 ||
+                    (lat === 0 && lng === 0)
+                ) {
+                    console.warn('Invalid location:', pin.name);
+                    return;
+                }
+
+                // Map marker
+                const marker = L.marker([lat, lng]).addTo(pinLayer);
+
+                // Label always shown above the pin
+                marker.bindTooltip(pin.title, {
+                    permanent: true,
+                    direction: 'top',
+                    offset: [0, -38],
+                    className: 'pin-label'
+                });
+
+                // Popup content
+                const popup = document.createElement('div');
+                popup.className = 'popup-content';
+
+                const name = document.createElement('strong');
+                name.textContent = pin.name;
+
+                const title = document.createElement('p');
+                title.textContent = pin.title;
+
+                const image = document.createElement('img');
+                image.src = pin.image;
+                image.alt = pin.name;
+                image.className = 'popup-image';
+                image.onerror = function () {
+                    this.style.display = 'none';
+                };
+
+                popup.appendChild(name);
+                popup.appendChild(title);
+                popup.appendChild(image);
+
+                // Bigger popup so the GIF has room
+                marker.bindPopup(popup, {
+                    minWidth: Math.min(300, window.innerWidth - 80),
+                    maxWidth: Math.min(340, window.innerWidth - 80)
+                });
+
+                // Item in the left-side list
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'location';
+
+                const number = document.createElement('span');
+                number.className = 'location-number';
+                number.textContent = index + 1;
+
+                const locationName = document.createElement('span');
+                locationName.textContent = pin.name;
+
+                item.appendChild(number);
+                item.appendChild(locationName);
+
+                function selectLocation() {
+                    document.querySelectorAll('.location.selected').forEach(function (element) {
+                        element.classList.remove('selected');
+                    });
+                    item.classList.add('selected');
+                }
+
+                // Click a location in the list
+                item.addEventListener('click', function () {
+                    selectLocation();
+                    map.flyTo([lat, lng], 18, { duration: 1.2 });
+                    map.once('moveend', function () {
+                        marker.openPopup();
+                    });
+                });
+
+                // Click a pin on the map
+                marker.on('click', function () {
+                    selectLocation();
+                });
+
+                list.appendChild(item);
+            });
+
+            if (pinLayer.getLayers().length > 0) {
+                fitAllPins();
+            } else {
+                list.textContent = 'No valid locations found.';
+            }
+
+            // Fix map size after the page finishes laying out
+            setTimeout(function () {
+                map.invalidateSize();
+                fitAllPins();
+            }, 300);
+        }
+
+        if (typeof L !== 'undefined') {
+            initMap();
+        } else {
+            document.getElementById('location-list').textContent =
+                'Map could not load. Please check your internet connection.';
+        }
+
+    </script>
+
+</body>
+</html>
